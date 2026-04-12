@@ -1,0 +1,1538 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Gate Master Device Controller | Dashboard</title>
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#111111" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="Gate Master Device Controller | Dashboard" />
+    <meta name="author" content="Gate Master" />
+    <meta
+      name="description"
+      content="Gate Master Device Controller dashboard with a modern dark orange and black interface."
+    />
+    <meta
+      name="keywords"
+      content="gate master, device controller, dashboard, residents, vehicles, cards, users, access control"
+    />
+    <!--end::Primary Meta Tags-->
+
+    <meta name="supported-color-schemes" content="dark" />
+    <link rel="preload" href="./css/adminlte.css" as="style" />
+
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource/source-sans-3@5.0.12/index.css"
+      integrity="sha256-tXJfXfp6Ewt1ilPzLDtQnJV4hclT9XuaZUKyUvmyr+Q="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!--end::Fonts-->
+
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/styles/overlayscrollbars.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(OverlayScrollbars)-->
+
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="./css/adminlte.css" />
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <!-- apexcharts -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.css"
+      integrity="sha256-4MX+61mt9NVvvuPjUWdUdyfZfxSB1/Rf9WtqRHgG5S0="
+      crossorigin="anonymous"
+    />
+
+    <!-- jsvectormap -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/css/jsvectormap.min.css"
+      integrity="sha256-+uGLJmmTKOqBr+2E6KDYs/NRsHxSkONXFHUL0fy2O/4="
+      crossorigin="anonymous"
+    />
+
+    <style>
+      :root {
+        --gm-bg: #0f1012;
+        --gm-bg-2: #15171b;
+        --gm-bg-3: #1b1e24;
+        --gm-sidebar: #0b0c0f;
+        --gm-sidebar-2: #12141a;
+        --gm-card: #17191e;
+        --gm-card-2: #1d2026;
+        --gm-border: #2a2f38;
+        --gm-text: #eef1f4;
+        --gm-text-soft: #aeb7c2;
+        --gm-orange: #ff8c1a;
+        --gm-orange-2: #ffa53d;
+        --gm-orange-3: #e37200;
+        --gm-danger: #dc3545;
+      }
+
+      html,
+      body {
+        background: var(--gm-bg) !important;
+        color: var(--gm-text) !important;
+      }
+
+      body {
+        font-family: 'Source Sans 3', sans-serif;
+      }
+
+      .app-wrapper {
+        background: var(--gm-bg) !important;
+      }
+
+      .app-header.navbar {
+        background: linear-gradient(90deg, #101114 0%, #17191d 100%) !important;
+        border-bottom: 1px solid var(--gm-border) !important;
+      }
+
+      .app-header .nav-link,
+      .app-header .navbar-nav .nav-link,
+      .app-header .dropdown-toggle {
+        color: var(--gm-text) !important;
+      }
+
+      .app-header .nav-link:hover,
+      .app-header .dropdown-toggle:hover {
+        color: var(--gm-orange) !important;
+      }
+
+      .app-sidebar {
+        background: linear-gradient(180deg, var(--gm-sidebar) 0%, var(--gm-sidebar-2) 100%) !important;
+        border-right: 1px solid #1d2128 !important;
+      }
+
+      .sidebar-brand {
+        background: #101216 !important;
+        border-bottom: 1px solid var(--gm-border) !important;
+      }
+
+      .brand-link {
+        color: #fff !important;
+      }
+
+      .brand-image {
+        background: linear-gradient(135deg, var(--gm-orange) 0%, var(--gm-orange-3) 100%);
+        border-radius: 12px;
+        padding: 6px;
+        object-fit: contain;
+      }
+
+      .brand-text {
+        color: #fff !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.3px;
+      }
+
+      .sidebar-menu .nav-link {
+        color: var(--gm-text-soft) !important;
+        border-radius: 12px;
+        margin: 4px 10px;
+        padding-top: 0.75rem;
+        padding-bottom: 0.75rem;
+        transition: all 0.2s ease;
+      }
+
+      .sidebar-menu .nav-link:hover {
+        background: rgba(255, 140, 26, 0.1) !important;
+        color: #fff !important;
+      }
+
+      .sidebar-menu .nav-link.active {
+        background: linear-gradient(90deg, var(--gm-orange-3) 0%, var(--gm-orange) 100%) !important;
+        color: #fff !important;
+        box-shadow: 0 0 0 1px rgba(255, 140, 26, 0.15);
+      }
+
+      .sidebar-menu .nav-link.active .nav-icon,
+      .sidebar-menu .nav-link:hover .nav-icon,
+      .sidebar-menu .nav-link.active p,
+      .sidebar-menu .nav-link:hover p {
+        color: #fff !important;
+      }
+
+      .sidebar-menu .nav-icon {
+        color: inherit !important;
+      }
+
+      .nav-header {
+        color: #ffb25b !important;
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-top: 1rem;
+      }
+
+      .app-main,
+      .app-content-header,
+      .app-content,
+      .content-wrapper,
+      .container-fluid {
+        background: transparent !important;
+      }
+
+      .app-content-header {
+        padding-top: 1.25rem;
+      }
+
+      .app-content-header h3 {
+        color: #fff !important;
+        font-weight: 700;
+      }
+
+      .breadcrumb-item,
+      .breadcrumb-item a {
+        color: var(--gm-text-soft) !important;
+      }
+
+      .breadcrumb-item.active {
+        color: var(--gm-orange) !important;
+      }
+
+      .card {
+        background: linear-gradient(180deg, var(--gm-card) 0%, var(--gm-card-2) 100%) !important;
+        border: 1px solid var(--gm-border) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22) !important;
+      }
+
+      .card-header {
+        background: rgba(255, 255, 255, 0.02) !important;
+        border-bottom: 1px solid var(--gm-border) !important;
+        color: #fff !important;
+        border-top-left-radius: 18px !important;
+        border-top-right-radius: 18px !important;
+      }
+
+      .card-title {
+        font-weight: 700;
+      }
+
+      .small-box {
+        border-radius: 18px !important;
+        overflow: hidden;
+        border: 1px solid rgba(255, 140, 26, 0.12);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+      }
+
+      .small-box .inner h3 {
+        font-size: 2rem;
+        font-weight: 800;
+      }
+
+      .small-box .inner p {
+        font-size: 1rem;
+        opacity: 0.9;
+      }
+
+      .small-box-footer {
+        background: rgba(0, 0, 0, 0.08) !important;
+      }
+
+      .gm-box-orange {
+        background: linear-gradient(135deg, #ff8c1a 0%, #d86d00 100%) !important;
+        color: #111 !important;
+      }
+
+      .gm-box-dark {
+        background: linear-gradient(135deg, #1d2128 0%, #111317 100%) !important;
+        color: #fff !important;
+      }
+
+      .gm-box-soft {
+        background: linear-gradient(135deg, #2a2f38 0%, #1b1f26 100%) !important;
+        color: #fff !important;
+      }
+
+      .gm-box-alert {
+        background: linear-gradient(135deg, #ff6a3d 0%, #d9480f 100%) !important;
+        color: #fff !important;
+      }
+
+      .btn-primary,
+      .btn-warning,
+      .btn-orange {
+        background: linear-gradient(90deg, var(--gm-orange-3) 0%, var(--gm-orange) 100%) !important;
+        border: none !important;
+        color: #111 !important;
+        font-weight: 700 !important;
+        border-radius: 12px !important;
+      }
+
+      .btn-primary:hover,
+      .btn-warning:hover,
+      .btn-orange:hover {
+        background: linear-gradient(90deg, #f17f10 0%, var(--gm-orange-2) 100%) !important;
+        color: #111 !important;
+      }
+
+      .btn-outline-secondary {
+        border-color: #4b5563 !important;
+        color: #d5d9de !important;
+      }
+
+      .btn-outline-secondary:hover {
+        background: #303641 !important;
+        color: #fff !important;
+      }
+
+      .btn-outline-danger {
+        border-radius: 12px !important;
+      }
+
+      .form-control,
+      .form-select,
+      textarea,
+      select {
+        background: #101216 !important;
+        color: #fff !important;
+        border: 1px solid var(--gm-border) !important;
+        border-radius: 12px !important;
+      }
+
+      .form-control:focus,
+      .form-select:focus,
+      textarea:focus,
+      select:focus {
+        background: #14171c !important;
+        color: #fff !important;
+        border-color: var(--gm-orange) !important;
+        box-shadow: 0 0 0 0.2rem rgba(255, 140, 26, 0.16) !important;
+      }
+
+      .table {
+        color: var(--gm-text) !important;
+      }
+
+      .table thead th {
+        background: #1b1f26 !important;
+        color: #fff !important;
+        border-color: var(--gm-border) !important;
+      }
+
+      .table td,
+      .table th {
+        border-color: #272c34 !important;
+      }
+
+      .table-hover tbody tr:hover {
+        background: rgba(255, 140, 26, 0.05) !important;
+      }
+
+      .dropdown-menu {
+        background: #181b20 !important;
+        border: 1px solid var(--gm-border) !important;
+        border-radius: 16px !important;
+      }
+
+      .dropdown-item,
+      .dropdown-item-title,
+      .dropdown-header {
+        color: var(--gm-text) !important;
+      }
+
+      .dropdown-item:hover {
+        background: rgba(255, 140, 26, 0.08) !important;
+        color: #fff !important;
+      }
+
+      .dropdown-divider {
+        border-top-color: var(--gm-border) !important;
+      }
+
+      .user-header {
+        background: linear-gradient(135deg, var(--gm-orange-3) 0%, var(--gm-orange) 100%) !important;
+      }
+
+      .text-bg-primary {
+        background-color: var(--gm-orange) !important;
+        color: #111 !important;
+      }
+
+      .text-bg-warning {
+        background-color: #ffb347 !important;
+        color: #111 !important;
+      }
+
+      .text-bg-danger {
+        background-color: #ff5a3c !important;
+        color: #fff !important;
+      }
+
+      .text-bg-secondary {
+        background-color: #3c424d !important;
+      }
+
+      .badge {
+        border-radius: 999px !important;
+      }
+
+      .direct-chat-text {
+        background: #20242b !important;
+        border: 1px solid #2e343d !important;
+        color: #fff !important;
+        border-radius: 14px !important;
+      }
+
+      .direct-chat-msg.end .direct-chat-text {
+        background: rgba(255, 140, 26, 0.12) !important;
+        border-color: rgba(255, 140, 26, 0.22) !important;
+      }
+
+      .contacts-list-msg,
+      .contacts-list-date,
+      .text-secondary,
+      .text-body-secondary {
+        color: var(--gm-text-soft) !important;
+      }
+
+      .app-footer {
+        background: #101216 !important;
+        border-top: 1px solid var(--gm-border) !important;
+        color: var(--gm-text-soft) !important;
+      }
+
+      .app-footer a {
+        color: var(--gm-orange) !important;
+      }
+
+      a {
+        color: var(--gm-orange);
+      }
+
+      a:hover {
+        color: var(--gm-orange-2);
+      }
+
+      .gm-accent {
+        color: var(--gm-orange) !important;
+      }
+
+      .gm-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.45rem 0.8rem;
+        border-radius: 999px;
+        background: rgba(255, 140, 26, 0.08);
+        color: #ffb25b;
+        border: 1px solid rgba(255, 140, 26, 0.18);
+        font-size: 0.85rem;
+        font-weight: 700;
+      }
+
+      .gm-hero-card {
+        min-height: 320px;
+      }
+
+      .gm-map-card {
+        background: linear-gradient(135deg, #1d2128 0%, #12151a 100%) !important;
+        border: 1px solid var(--gm-border) !important;
+      }
+
+      .gm-map-card .card-footer {
+        border-top: 1px solid var(--gm-border) !important;
+      }
+
+      .gm-map-card .text-white {
+        color: #fff !important;
+      }
+
+      .gm-muted {
+        color: var(--gm-text-soft) !important;
+      }
+
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #0f1115;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #2f3640;
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--gm-orange-3);
+      }
+    </style>
+  </head>
+  <!--end::Head-->
+
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <nav class="app-header navbar navbar-expand">
+        <!--begin::Container-->
+        <div class="container-fluid">
+          <!--begin::Start Navbar Links-->
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                <i class="bi bi-list"></i>
+              </a>
+            </li>
+            <li class="nav-item d-none d-md-block">
+              <a href="#" class="nav-link">Dashboard</a>
+            </li>
+            <li class="nav-item d-none d-md-block">
+              <a href="#" class="nav-link">Operations Center</a>
+            </li>
+          </ul>
+          <!--end::Start Navbar Links-->
+
+          <!--begin::End Navbar Links-->
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item d-none d-md-flex align-items-center me-3">
+              <span class="gm-pill">
+                <i class="bi bi-shield-lock-fill"></i>
+                Gate Master Online
+              </span>
+            </li>
+
+            <!--begin::Navbar Search-->
+            <li class="nav-item">
+              <a class="nav-link" data-widget="navbar-search" href="#" role="button">
+                <i class="bi bi-search"></i>
+              </a>
+            </li>
+            <!--end::Navbar Search-->
+
+            <!--begin::Messages Dropdown Menu-->
+            <li class="nav-item dropdown">
+              <a class="nav-link" data-bs-toggle="dropdown" href="#">
+                <i class="bi bi-chat-square-text-fill"></i>
+                <span class="navbar-badge badge text-bg-danger">4</span>
+              </a>
+              <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                <span class="dropdown-item dropdown-header">Recent Messages</span>
+                <div class="dropdown-divider"></div>
+
+                <a href="#" class="dropdown-item">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <img
+                        src="./assets/img/user1-128x128.jpg"
+                        alt="User Avatar"
+                        class="img-size-50 rounded-circle me-3"
+                      />
+                    </div>
+                    <div class="flex-grow-1">
+                      <h3 class="dropdown-item-title">
+                        Front Desk
+                        <span class="float-end fs-7 text-danger">
+                          <i class="bi bi-star-fill"></i>
+                        </span>
+                      </h3>
+                      <p class="fs-7">Resident access update pending approval.</p>
+                      <p class="fs-7 text-secondary">
+                        <i class="bi bi-clock-fill me-1"></i> 9 mins ago
+                      </p>
+                    </div>
+                  </div>
+                </a>
+
+                <div class="dropdown-divider"></div>
+
+                <a href="#" class="dropdown-item">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <img
+                        src="./assets/img/user8-128x128.jpg"
+                        alt="User Avatar"
+                        class="img-size-50 rounded-circle me-3"
+                      />
+                    </div>
+                    <div class="flex-grow-1">
+                      <h3 class="dropdown-item-title">
+                        Security Team
+                        <span class="float-end fs-7 text-secondary">
+                          <i class="bi bi-star-fill"></i>
+                        </span>
+                      </h3>
+                      <p class="fs-7">Vehicle database sync completed.</p>
+                      <p class="fs-7 text-secondary">
+                        <i class="bi bi-clock-fill me-1"></i> 21 mins ago
+                      </p>
+                    </div>
+                  </div>
+                </a>
+
+                <div class="dropdown-divider"></div>
+
+                <a href="#" class="dropdown-item">
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <img
+                        src="./assets/img/user3-128x128.jpg"
+                        alt="User Avatar"
+                        class="img-size-50 rounded-circle me-3"
+                      />
+                    </div>
+                    <div class="flex-grow-1">
+                      <h3 class="dropdown-item-title">
+                        System
+                        <span class="float-end fs-7 text-warning">
+                          <i class="bi bi-star-fill"></i>
+                        </span>
+                      </h3>
+                      <p class="fs-7">2 new cards awaiting assignment.</p>
+                      <p class="fs-7 text-secondary">
+                        <i class="bi bi-clock-fill me-1"></i> 1 hour ago
+                      </p>
+                    </div>
+                  </div>
+                </a>
+
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item dropdown-footer">See All Messages</a>
+              </div>
+            </li>
+            <!--end::Messages Dropdown Menu-->
+
+            <!--begin::Notifications Dropdown Menu-->
+            <li class="nav-item dropdown">
+              <a class="nav-link" data-bs-toggle="dropdown" href="#">
+                <i class="bi bi-bell-fill"></i>
+                <span class="navbar-badge badge text-bg-warning">8</span>
+              </a>
+              <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                <span class="dropdown-item dropdown-header">System Notifications</span>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                  <i class="bi bi-person-plus-fill me-2"></i> 4 resident records updated
+                  <span class="float-end text-secondary fs-7">5 mins</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                  <i class="bi bi-credit-card-2-front-fill me-2"></i> 2 inactive cards detected
+                  <span class="float-end text-secondary fs-7">18 mins</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                  <i class="bi bi-car-front-fill me-2"></i> 3 visitor vehicles entered
+                  <span class="float-end text-secondary fs-7">1 hour</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item dropdown-footer">See All Notifications</a>
+              </div>
+            </li>
+            <!--end::Notifications Dropdown Menu-->
+
+            <!--begin::Fullscreen Toggle-->
+            <li class="nav-item">
+              <a class="nav-link" href="#" data-lte-toggle="fullscreen">
+                <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
+                <i data-lte-icon="minimize" class="bi bi-fullscreen-exit" style="display: none"></i>
+              </a>
+            </li>
+            <!--end::Fullscreen Toggle-->
+
+            <!--begin::User Menu Dropdown-->
+            <li class="nav-item dropdown user-menu">
+              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                <img
+                  src="./assets/img/user2-160x160.jpg"
+                  class="user-image rounded-circle shadow"
+                  alt="User Image"
+                />
+                <span class="d-none d-md-inline">System Administrator</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                <li class="user-header">
+                  <img
+                    src="./assets/img/user2-160x160.jpg"
+                    class="rounded-circle shadow"
+                    alt="User Image"
+                  />
+                  <p>
+                    Gate Master Admin
+                    <small>Device Controller Console</small>
+                  </p>
+                </li>
+
+                <li class="user-body">
+                  <div class="row">
+                    <div class="col-4 text-center">
+                      <a href="#">Profile</a>
+                    </div>
+                    <div class="col-4 text-center">
+                      <a href="#">Logs</a>
+                    </div>
+                    <div class="col-4 text-center">
+                      <a href="#">Settings</a>
+                    </div>
+                  </div>
+                </li>
+
+                <li class="user-footer">
+                  <a href="#" class="btn btn-outline-secondary">Account</a>
+                  <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+                </li>
+              </ul>
+            </li>
+            <!--end::User Menu Dropdown-->
+          </ul>
+          <!--end::End Navbar Links-->
+        </div>
+        <!--end::Container-->
+      </nav>
+      <!--end::Header-->
+
+      <!--begin::Sidebar-->
+      <aside class="app-sidebar shadow" data-bs-theme="dark">
+        <!--begin::Sidebar Brand-->
+        <div class="sidebar-brand">
+          <!--begin::Brand Link-->
+          <a href="./index.html" class="brand-link">
+            <!--begin::Brand Image-->
+            <img
+              src="./assets/img/AdminLTELogo.png"
+              alt="Gate Master Logo"
+              class="brand-image opacity-100 shadow"
+            />
+            <!--end::Brand Image-->
+            <!--begin::Brand Text-->
+            <span class="brand-text">Gate Master</span>
+            <!--end::Brand Text-->
+          </a>
+          <!--end::Brand Link-->
+        </div>
+        <!--end::Sidebar Brand-->
+
+        <!--begin::Sidebar Wrapper-->
+        <div class="sidebar-wrapper">
+          <nav class="mt-2">
+            <ul
+              class="nav sidebar-menu flex-column"
+              data-lte-toggle="treeview"
+              role="navigation"
+              aria-label="Main navigation"
+              data-accordion="false"
+              id="navigation"
+            >
+              <li class="nav-header">MAIN</li>
+
+              <li class="nav-item">
+                <a href="./index.html" class="nav-link active">
+                  <i class="nav-icon bi bi-speedometer2"></i>
+                  <p>Dashboard</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-people-fill"></i>
+                  <p>Residents</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-car-front-fill"></i>
+                  <p>Vehicles</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-credit-card-2-front-fill"></i>
+                  <p>Cards</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-person-badge-fill"></i>
+                  <p>Users</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-database-fill"></i>
+                  <p>Database</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-gear-fill"></i>
+                  <p>Configuration</p>
+                </a>
+              </li>
+
+              <li class="nav-header">MONITORING</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-shield-lock-fill"></i>
+                  <p>Access Logs</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-hdd-network-fill"></i>
+                  <p>Devices</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-person-lines-fill"></i>
+                  <p>Visitor Activity</p>
+                </a>
+              </li>
+
+              <li class="nav-header">ADMIN</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-file-earmark-bar-graph-fill"></i>
+                  <p>Reports</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-sliders"></i>
+                  <p>System Preferences</p>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+        <!--end::Sidebar Wrapper-->
+      </aside>
+      <!--end::Sidebar-->
+
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-sm-6">
+                <h3 class="mb-0">Dashboard</h3>
+                <div class="gm-muted mt-1">Modern access control management interface</div>
+              </div>
+              <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-end">
+                  <li class="breadcrumb-item"><a href="#">Gate Master</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--end::App Content Header-->
+
+        <!--begin::App Content-->
+        <div class="app-content">
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-lg-3 col-6">
+                <div class="small-box gm-box-orange">
+                  <div class="inner">
+                    <h3>1,248</h3>
+                    <p>Active Residents</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.75 20.25a8.25 8.25 0 1116.5 0 .75.75 0 01-.75.75H4.5a.75.75 0 01-.75-.75z"
+                    ></path>
+                  </svg>
+                  <a
+                    href="#"
+                    class="small-box-footer link-dark link-underline-opacity-0 link-underline-opacity-50-hover"
+                  >
+                    View residents <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-6">
+                <div class="small-box gm-box-dark">
+                  <div class="inner">
+                    <h3>684</h3>
+                    <p>Registered Vehicles</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5.25 11.25l1.447-4.34A1.875 1.875 0 018.476 5.625h7.048a1.875 1.875 0 011.779 1.285l1.447 4.34h.375A1.875 1.875 0 0121 13.125v3a1.875 1.875 0 01-1.875 1.875H18.75v.75a1.5 1.5 0 11-3 0V18h-7.5v.75a1.5 1.5 0 11-3 0V18h-.375A1.875 1.875 0 013 16.125v-3A1.875 1.875 0 014.875 11.25h.375zM7.31 7.5l-.938 2.813h11.256L16.69 7.5H7.31zM7.125 15.75a1.125 1.125 0 100-2.25 1.125 1.125 0 000 2.25zm9.75 0a1.125 1.125 0 100-2.25 1.125 1.125 0 000 2.25z"
+                    ></path>
+                  </svg>
+                  <a
+                    href="#"
+                    class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
+                  >
+                    View vehicles <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-6">
+                <div class="small-box gm-box-soft">
+                  <div class="inner">
+                    <h3>2,936</h3>
+                    <p>Assigned Cards</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3.75 5.25A2.25 2.25 0 016 3h12a2.25 2.25 0 012.25 2.25v13.5A2.25 2.25 0 0118 21H6a2.25 2.25 0 01-2.25-2.25V5.25zM6 6.75a.75.75 0 000 1.5h12a.75.75 0 000-1.5H6zm0 3.75a.75.75 0 000 1.5h4.5a.75.75 0 000-1.5H6z"
+                    ></path>
+                  </svg>
+                  <a
+                    href="#"
+                    class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
+                  >
+                    View cards <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-6">
+                <div class="small-box gm-box-alert">
+                  <div class="inner">
+                    <h3>12</h3>
+                    <p>Pending Alerts</p>
+                  </div>
+                  <svg
+                    class="small-box-icon"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                      d="M9.401 3.003c1.155-1.995 4.043-1.995 5.198 0l6.098 10.527c1.155 1.995-.289 4.47-2.599 4.47H5.902c-2.31 0-3.754-2.475-2.599-4.47L9.4 3.003zM12 8.25a.75.75 0 01.75.75v3.75a.75.75 0 01-1.5 0V9A.75.75 0 0112 8.25zm0 7.5a.938.938 0 100-1.876.938.938 0 000 1.876z"
+                    ></path>
+                  </svg>
+                  <a
+                    href="#"
+                    class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
+                  >
+                    Review alerts <i class="bi bi-link-45deg"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <!--end::Row-->
+
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-lg-7 connectedSortable">
+                <div class="card mb-4 gm-hero-card">
+                  <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0">Activity Overview</h3>
+                    <span class="gm-pill">
+                      <i class="bi bi-activity"></i>
+                      Live Analytics
+                    </span>
+                  </div>
+
+                  <div class="card-body">
+                    <div id="revenue-chart"></div>
+                  </div>
+                </div>
+
+                <div class="card direct-chat mb-4">
+                  <div class="card-header">
+                    <h3 class="card-title">Operations Feed</h3>
+
+                    <div class="card-tools">
+                      <span title="3 New Messages" class="badge text-bg-primary">3</span>
+                      <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse">
+                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-tool"
+                        title="Contacts"
+                        data-lte-toggle="chat-pane"
+                      >
+                        <i class="bi bi-chat-text-fill"></i>
+                      </button>
+                      <button type="button" class="btn btn-tool" data-lte-toggle="card-remove">
+                        <i class="bi bi-x-lg"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="card-body">
+                    <div class="direct-chat-messages">
+                      <div class="direct-chat-msg">
+                        <div class="direct-chat-infos clearfix">
+                          <span class="direct-chat-name float-start">Main Gate</span>
+                          <span class="direct-chat-timestamp float-end">Today 08:45 AM</span>
+                        </div>
+                        <img
+                          class="direct-chat-img"
+                          src="./assets/img/user1-128x128.jpg"
+                          alt="message user image"
+                        />
+                        <div class="direct-chat-text">
+                          New resident vehicle profile created successfully.
+                        </div>
+                      </div>
+
+                      <div class="direct-chat-msg end">
+                        <div class="direct-chat-infos clearfix">
+                          <span class="direct-chat-name float-end">System Monitor</span>
+                          <span class="direct-chat-timestamp float-start">Today 09:02 AM</span>
+                        </div>
+                        <img
+                          class="direct-chat-img"
+                          src="./assets/img/user3-128x128.jpg"
+                          alt="message user image"
+                        />
+                        <div class="direct-chat-text">
+                          Database backup completed without errors.
+                        </div>
+                      </div>
+
+                      <div class="direct-chat-msg">
+                        <div class="direct-chat-infos clearfix">
+                          <span class="direct-chat-name float-start">Front Desk</span>
+                          <span class="direct-chat-timestamp float-end">Today 09:18 AM</span>
+                        </div>
+                        <img
+                          class="direct-chat-img"
+                          src="./assets/img/user1-128x128.jpg"
+                          alt="message user image"
+                        />
+                        <div class="direct-chat-text">
+                          Card reassignment request received for unit 304B.
+                        </div>
+                      </div>
+
+                      <div class="direct-chat-msg end">
+                        <div class="direct-chat-infos clearfix">
+                          <span class="direct-chat-name float-end">Security Desk</span>
+                          <span class="direct-chat-timestamp float-start">Today 09:31 AM</span>
+                        </div>
+                        <img
+                          class="direct-chat-img"
+                          src="./assets/img/user3-128x128.jpg"
+                          alt="message user image"
+                        />
+                        <div class="direct-chat-text">
+                          Visitor access log synchronized across devices.
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="direct-chat-contacts">
+                      <ul class="contacts-list">
+                        <li>
+                          <a href="#">
+                            <img
+                              class="contacts-list-img"
+                              src="./assets/img/user1-128x128.jpg"
+                              alt="User Avatar"
+                            />
+                            <div class="contacts-list-info">
+                              <span class="contacts-list-name">
+                                Main Gate
+                                <small class="contacts-list-date float-end">Online</small>
+                              </span>
+                              <span class="contacts-list-msg">Door controller operational</span>
+                            </div>
+                          </a>
+                        </li>
+
+                        <li>
+                          <a href="#">
+                            <img
+                              class="contacts-list-img"
+                              src="./assets/img/user7-128x128.jpg"
+                              alt="User Avatar"
+                            />
+                            <div class="contacts-list-info">
+                              <span class="contacts-list-name">
+                                Front Desk
+                                <small class="contacts-list-date float-end">Active</small>
+                              </span>
+                              <span class="contacts-list-msg">Resident verification queue</span>
+                            </div>
+                          </a>
+                        </li>
+
+                        <li>
+                          <a href="#">
+                            <img
+                              class="contacts-list-img"
+                              src="./assets/img/user3-128x128.jpg"
+                              alt="User Avatar"
+                            />
+                            <div class="contacts-list-info">
+                              <span class="contacts-list-name">
+                                Database Service
+                                <small class="contacts-list-date float-end">Healthy</small>
+                              </span>
+                              <span class="contacts-list-msg">Last sync: 2 min ago</span>
+                            </div>
+                          </a>
+                        </li>
+
+                        <li>
+                          <a href="#">
+                            <img
+                              class="contacts-list-img"
+                              src="./assets/img/user5-128x128.jpg"
+                              alt="User Avatar"
+                            />
+                            <div class="contacts-list-info">
+                              <span class="contacts-list-name">
+                                Vehicle Registry
+                                <small class="contacts-list-date float-end">Standby</small>
+                              </span>
+                              <span class="contacts-list-msg">No integrity issues found</span>
+                            </div>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="card-footer">
+                    <form action="#" method="post">
+                      <div class="input-group">
+                        <input
+                          type="text"
+                          name="message"
+                          placeholder="Write an operational note..."
+                          class="form-control"
+                        />
+                        <span class="input-group-append">
+                          <button type="button" class="btn btn-primary">Send</button>
+                        </span>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-5 connectedSortable">
+                <div class="card gm-map-card mb-4">
+                  <div class="card-header border-0 d-flex justify-content-between align-items-center">
+                    <h3 class="card-title mb-0">Device Coverage</h3>
+                    <div class="card-tools">
+                      <button
+                        type="button"
+                        class="btn btn-primary btn-sm"
+                        data-lte-toggle="card-collapse"
+                      >
+                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
+                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div id="world-map" style="height: 220px"></div>
+                  </div>
+                  <div class="card-footer border-0">
+                    <div class="row">
+                      <div class="col-4 text-center">
+                        <div id="sparkline-1" class="text-dark"></div>
+                        <div class="text-white">Entries</div>
+                      </div>
+                      <div class="col-4 text-center">
+                        <div id="sparkline-2" class="text-dark"></div>
+                        <div class="text-white">Sessions</div>
+                      </div>
+                      <div class="col-4 text-center">
+                        <div id="sparkline-3" class="text-dark"></div>
+                        <div class="text-white">Alerts</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card mb-4">
+                  <div class="card-header">
+                    <h3 class="card-title">Quick Status</h3>
+                  </div>
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <span>Main Gate Controller</span>
+                      <span class="badge text-bg-primary">Online</span>
+                    </div>
+                    <div class="progress mb-4" style="height: 9px">
+                      <div class="progress-bar bg-warning" style="width: 92%"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <span>Resident Database</span>
+                      <span class="badge text-bg-primary">Synced</span>
+                    </div>
+                    <div class="progress mb-4" style="height: 9px">
+                      <div class="progress-bar bg-warning" style="width: 88%"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <span>Card Assignment Queue</span>
+                      <span class="badge text-bg-warning">Pending</span>
+                    </div>
+                    <div class="progress mb-4" style="height: 9px">
+                      <div class="progress-bar bg-danger" style="width: 36%"></div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <span>Backup Integrity</span>
+                      <span class="badge text-bg-primary">Healthy</span>
+                    </div>
+                    <div class="progress" style="height: 9px">
+                      <div class="progress-bar bg-warning" style="width: 97%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- /.row (main row) -->
+          </div>
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+
+      <!--begin::Footer-->
+      <footer class="app-footer">
+        <div class="float-end d-none d-sm-inline">Gate Master Device Controller</div>
+        <strong>
+          Copyright &copy; 2026&nbsp;
+          <a href="#" class="text-decoration-none">Gate Master</a>.
+        </strong>
+        All rights reserved.
+      </footer>
+      <!--end::Footer-->
+    </div>
+    <!--end::App Wrapper-->
+
+    <!--begin::Script-->
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Third Party Plugin(OverlayScrollbars)-->
+
+    <!--begin::Required Plugin(popperjs for Bootstrap 5)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(popperjs for Bootstrap 5)-->
+
+    <!--begin::Required Plugin(Bootstrap 5)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(Bootstrap 5)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <script src="./js/adminlte.js"></script>
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <!--begin::OverlayScrollbars Configure-->
+    <script>
+      const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
+      const Default = {
+        scrollbarTheme: 'os-theme-light',
+        scrollbarAutoHide: 'leave',
+        scrollbarClickScroll: true,
+      };
+
+      document.addEventListener('DOMContentLoaded', function () {
+        const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
+        const isMobile = window.innerWidth <= 992;
+
+        if (
+          sidebarWrapper &&
+          OverlayScrollbarsGlobal?.OverlayScrollbars !== undefined &&
+          !isMobile
+        ) {
+          OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
+            scrollbars: {
+              theme: Default.scrollbarTheme,
+              autoHide: Default.scrollbarAutoHide,
+              clickScroll: Default.scrollbarClickScroll,
+            },
+          });
+        }
+      });
+    </script>
+    <!--end::OverlayScrollbars Configure-->
+
+    <!-- OPTIONAL SCRIPTS -->
+
+    <!-- sortablejs -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      new Sortable(document.querySelector('.connectedSortable'), {
+        group: 'shared',
+        handle: '.card-header',
+      });
+
+      const cardHeaders = document.querySelectorAll('.connectedSortable .card-header');
+      cardHeaders.forEach((cardHeader) => {
+        cardHeader.style.cursor = 'move';
+      });
+    </script>
+
+    <!-- apexcharts -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/apexcharts@3.37.1/dist/apexcharts.min.js"
+      integrity="sha256-+vh8GkaU7C9/wbSLIcwq82tQ2wTf44aOHA8HlBMwRI8="
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      const sales_chart_options = {
+        series: [
+          {
+            name: 'Resident Activity',
+            data: [42, 58, 47, 63, 71, 66, 80],
+          },
+          {
+            name: 'Card Operations',
+            data: [28, 34, 39, 44, 52, 49, 61],
+          },
+        ],
+        chart: {
+          height: 300,
+          type: 'area',
+          toolbar: {
+            show: false,
+          },
+        },
+        legend: {
+          show: true,
+          labels: {
+            colors: '#c9d1d9',
+          },
+        },
+        colors: ['#ff8c1a', '#ffb347'],
+        dataLabels: {
+          enabled: false,
+        },
+        stroke: {
+          curve: 'smooth',
+        },
+        grid: {
+          borderColor: '#2a2f38',
+        },
+        xaxis: {
+          type: 'datetime',
+          labels: {
+            style: {
+              colors: '#aeb7c2',
+            },
+          },
+          categories: [
+            '2026-01-01',
+            '2026-02-01',
+            '2026-03-01',
+            '2026-04-01',
+            '2026-05-01',
+            '2026-06-01',
+            '2026-07-01',
+          ],
+        },
+        yaxis: {
+          labels: {
+            style: {
+              colors: '#aeb7c2',
+            },
+          },
+        },
+        tooltip: {
+          theme: 'dark',
+          x: {
+            format: 'MMMM yyyy',
+          },
+        },
+      };
+
+      const sales_chart = new ApexCharts(
+        document.querySelector('#revenue-chart'),
+        sales_chart_options,
+      );
+      sales_chart.render();
+    </script>
+
+    <!-- jsvectormap -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"
+      integrity="sha256-/t1nN2956BT869E6H4V1dnt0X5pAQHPytli+1nTZm2Y="
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"
+      integrity="sha256-XPpPaZlU8S/HWf7FZLAncLg2SAkP8ScUTII89x9D3lY="
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      new jsVectorMap({
+        selector: '#world-map',
+        map: 'world',
+        zoomButtons: false,
+        regionStyle: {
+          initial: {
+            fill: '#2b313a',
+            stroke: '#111',
+          },
+          hover: {
+            fill: '#ff8c1a',
+          },
+        },
+      });
+
+      const option_sparkline1 = {
+        series: [
+          {
+            data: [20, 24, 21, 26, 29, 31, 27, 33, 36],
+          },
+        ],
+        chart: {
+          type: 'area',
+          height: 50,
+          sparkline: {
+            enabled: true,
+          },
+        },
+        stroke: {
+          curve: 'straight',
+        },
+        fill: {
+          opacity: 0.3,
+        },
+        yaxis: {
+          min: 0,
+        },
+        colors: ['#ffb347'],
+      };
+
+      const sparkline1 = new ApexCharts(document.querySelector('#sparkline-1'), option_sparkline1);
+      sparkline1.render();
+
+      const option_sparkline2 = {
+        series: [
+          {
+            data: [15, 18, 22, 20, 25, 27, 29, 31, 28, 34, 37],
+          },
+        ],
+        chart: {
+          type: 'area',
+          height: 50,
+          sparkline: {
+            enabled: true,
+          },
+        },
+        stroke: {
+          curve: 'straight',
+        },
+        fill: {
+          opacity: 0.3,
+        },
+        yaxis: {
+          min: 0,
+        },
+        colors: ['#ff8c1a'],
+      };
+
+      const sparkline2 = new ApexCharts(document.querySelector('#sparkline-2'), option_sparkline2);
+      sparkline2.render();
+
+      const option_sparkline3 = {
+        series: [
+          {
+            data: [8, 11, 9, 13, 10, 14, 12, 15, 13, 12, 16],
+          },
+        ],
+        chart: {
+          type: 'area',
+          height: 50,
+          sparkline: {
+            enabled: true,
+          },
+        },
+        stroke: {
+          curve: 'straight',
+        },
+        fill: {
+          opacity: 0.3,
+        },
+        yaxis: {
+          min: 0,
+        },
+        colors: ['#ff6a3d'],
+      };
+
+      const sparkline3 = new ApexCharts(document.querySelector('#sparkline-3'), option_sparkline3);
+      sparkline3.render();
+    </script>
+    <!--end::Script-->
+  </body>
+  <!--end::Body-->
+</html>
